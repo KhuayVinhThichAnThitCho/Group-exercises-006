@@ -9,7 +9,6 @@ import {
   MapPin,
   Camera,
   Save,
-  LogOut,
 } from "lucide-react";
 
 const EditProfile = () => {
@@ -34,8 +33,13 @@ const EditProfile = () => {
 
       const response = await editProfileAPI(formData);
 
+      console.log("UPDATE RESPONSE:", response);
+
       alert("Cập nhật thông tin thành công!");
-      console.log(response.data);
+
+      // Quay lại trang profile
+      navigate("/user/profile");
+
     } catch (error) {
       const serverError =
         error.response?.data?.message ||
@@ -47,28 +51,21 @@ const EditProfile = () => {
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-
-    navigate("/login");
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-white to-purple-100 flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-2xl bg-white/80 backdrop-blur-xl shadow-2xl rounded-3xl overflow-hidden border border-white/20">
 
-        {/* Header */}
+        {/* Header Avatar */}
         <div className="bg-gradient-to-r from-indigo-600 to-purple-600 h-36 relative">
           <div className="absolute left-1/2 -bottom-16 transform -translate-x-1/2">
             <div className="relative">
               <img
                 src={
                   formData.avatar ||
-                  "https://i.pravatar.cc/150?img=12"
+                  "https://api.dicebear.com/7.x/adventurer/svg?seed=Felix"
                 }
                 alt="avatar"
-                className="w-32 h-32 rounded-full border-4 border-white shadow-xl object-cover"
+                className="w-32 h-32 rounded-full border-4 border-white shadow-xl object-cover bg-white"
               />
 
               <button
@@ -81,7 +78,7 @@ const EditProfile = () => {
           </div>
         </div>
 
-        {/* Content */}
+        {/* Form Content */}
         <div className="pt-20 px-8 pb-8">
           <div className="text-center mb-8">
             <h2 className="text-3xl font-bold text-gray-800">
@@ -89,13 +86,13 @@ const EditProfile = () => {
             </h2>
 
             <p className="text-gray-500 mt-2">
-              Cập nhật thông tin cá nhân của bạn
+              Cập nhật thông tin tài khoản của bạn
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
 
-            {/* Name */}
+            {/* Input Name */}
             <div>
               <label className="text-sm font-medium text-gray-700 mb-2 block text-left">
                 Họ và tên
@@ -117,12 +114,12 @@ const EditProfile = () => {
                     })
                   }
                   placeholder="Nhập họ tên"
-                  className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition"
+                  className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition"
                 />
               </div>
             </div>
 
-            {/* Phone */}
+            {/* Input Phone */}
             <div>
               <label className="text-sm font-medium text-gray-700 mb-2 block text-left">
                 Số điện thoại
@@ -144,15 +141,15 @@ const EditProfile = () => {
                     })
                   }
                   placeholder="Nhập số điện thoại"
-                  className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition"
+                  className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition"
                 />
               </div>
             </div>
 
-            {/* Address */}
+            {/* Input Address */}
             <div>
               <label className="text-sm font-medium text-gray-700 mb-2 block text-left">
-                Địa chỉ
+                Địa chỉ giao hàng
               </label>
 
               <div className="relative">
@@ -171,12 +168,12 @@ const EditProfile = () => {
                     })
                   }
                   placeholder="Nhập địa chỉ"
-                  className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition"
+                  className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition"
                 />
               </div>
             </div>
 
-            {/* Save Button */}
+            {/* Button Save */}
             <button
               type="submit"
               disabled={loading}
@@ -187,15 +184,15 @@ const EditProfile = () => {
               {loading ? "Đang lưu..." : "Lưu thay đổi"}
             </button>
 
-            {/* Logout Button */}
+            {/* Cancel */}
             <button
               type="button"
-              onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 border border-red-300 text-red-500 hover:bg-red-50 py-3 rounded-xl font-semibold transition"
+              onClick={() => navigate("/user/profile")}
+              className="w-full text-center text-sm font-semibold text-gray-500 hover:text-indigo-600 transition pt-2"
             >
-              <LogOut size={18} />
-              Đăng xuất
+              Hủy bỏ & Quay lại
             </button>
+
           </form>
         </div>
       </div>

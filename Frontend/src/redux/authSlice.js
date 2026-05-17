@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { loginAPI, registerAPI, verifyOtpAPI } from "../services/authService";
+import { loginAPI, registerAPI, verifyOtpAPI, getProfileAPI } from "../services/authService"; // Import thêm getProfileAPI
 
+// 1. Thunk login 
 export const loginUser = createAsyncThunk(
   "auth/login",
   async (userData, thunkAPI) => {
@@ -16,6 +17,7 @@ export const loginUser = createAsyncThunk(
   }
 );
 
+// 2. Thunk register 
 export const registerUser = createAsyncThunk(
   "auth/register",
   async (userData, thunkAPI) => {
@@ -30,6 +32,7 @@ export const registerUser = createAsyncThunk(
   }
 );
 
+// 3. Thunk verify OTP 
 export const verifyOtpUser = createAsyncThunk(
   "auth/verifyOtp",
   async (payload, thunkAPI) => {
@@ -39,6 +42,23 @@ export const verifyOtpUser = createAsyncThunk(
     } catch (error) {
       return thunkAPI.rejectWithValue(
         error.response?.data?.message || "OTP khong hop le"
+      );
+    }
+  }
+);
+
+export const fetchUserProfile = createAsyncThunk(
+  "auth/fetchUserProfile",
+  async (_, thunkAPI) => {
+    try {
+      const response = await getProfileAPI();
+
+      console.log("PROFILE RESPONSE:", response);
+
+      return response.data;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || "Khong the tai thong tin ho so"
       );
     }
   }
@@ -58,6 +78,7 @@ const authSlice = createSlice({
       localStorage.removeItem("token");
       state.user = null;
       state.token = null;
+      state.error = null;
     },
     setRegisterEmail: (state, action) => {
       state.registerEmail = action.payload;
@@ -82,6 +103,7 @@ const authSlice = createSlice({
         state.isLoading = false;
         state.error = action.payload;
       })
+      
       // Register
       .addCase(registerUser.pending, (state) => {
         state.isLoading = true;
@@ -94,6 +116,7 @@ const authSlice = createSlice({
         state.isLoading = false;
         state.error = action.payload;
       })
+      
       // Verify OTP
       .addCase(verifyOtpUser.pending, (state) => {
         state.isLoading = true;
@@ -103,6 +126,18 @@ const authSlice = createSlice({
         state.isLoading = false;
       })
       .addCase(verifyOtpUser.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload;
+      })
+
+      .addCase(fetchUserProfile.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(fetchUserProfile.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.user = { ...state.user, ...action.payload }; 
+      })
+      .addCase(fetchUserProfile.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload;
       });

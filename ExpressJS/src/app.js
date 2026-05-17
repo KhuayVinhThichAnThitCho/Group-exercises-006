@@ -4,6 +4,8 @@ require("dotenv").config();
 
 const sequelize = require("./config/db");
 const authRoutes = require("./routes/auth.routes");
+const bookRoutes = require("./routes/book.routes");
+const seedBooks = require('./seeders/book.seed');
 
 const app = express();
 
@@ -11,6 +13,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
+app.use("/api/books", bookRoutes);
 
 app.get("/", (req, res) => {
   res.json({ message: "API Security MySQL Sequelize running..." });
@@ -19,9 +22,10 @@ app.get("/", (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 sequelize
-  .sync({ alter: true })
-  .then(() => {
+  .sync()
+  .then(async () => { 
     console.log("Database synced successfully");
+    await seedBooks();
 
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);

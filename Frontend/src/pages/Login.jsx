@@ -19,11 +19,7 @@ const Login = () => {
     const resultAction = await dispatch(loginUser({ email, password }));
 
     if (loginUser.fulfilled.match(resultAction)) {
-      if (resultAction.payload && resultAction.payload.redirectUrl) {
-        navigate(resultAction.payload.redirectUrl);
-      } else {
-        navigate("/edit-profile");
-      }
+      navigate("/home"); 
     }
   };
 

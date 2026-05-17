@@ -1,12 +1,32 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import VerifyOtp from "./pages/VerifyOtp";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import UserProfile from "./pages/UserProfile";
 import EditProfile from "./pages/EditProfile";
+import BookDetail from "./pages/BookDetail";
+import Home from "./pages/Home";
+import Shop from "./pages/Shop";
+
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+
+import { fetchUserProfile } from "./redux/authSlice";
 
 function App() {
+  const dispatch = useDispatch();
+  const token = useSelector((state) => state.auth.token);
+
+  useEffect(() => {
+    if (token) {
+      dispatch(fetchUserProfile());
+    }
+  }, [dispatch, token]);
   return (
     <Router>
       <Routes>
@@ -16,8 +36,12 @@ function App() {
         <Route path="/verify-otp" element={<VerifyOtp />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/edit-profile" element={<EditProfile />} />
-        <Route path="/user/profile" element={<EditProfile />} />
+
+        <Route path="/home" element={<><Header /><Home /><Footer /></>} />
+        <Route path="/books/:id" element={<><Header /><BookDetail /><Footer /></>} />
+        <Route path="/shop" element={<><Header /><Shop /><Footer /></>} />
+        <Route path="/user/profile" element={<><Header /><UserProfile /><Footer /></>} />
+        <Route path="/user/edit" element={<><Header /><EditProfile /><Footer /></>} />
       </Routes>
     </Router>
   );

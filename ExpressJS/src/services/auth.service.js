@@ -210,6 +210,17 @@ const editProfile = async (userId, data) => {
   };
 };
 
+const getProfile = async (userId) => {
+  const user = await User.findByPk(userId, {
+    attributes: { exclude: ["password", "otpCode", "otpExpires"] }, 
+  });
+
+  if (!user) {
+    throw new Error("Không tìm thấy thông tin người dùng");
+  }
+  return user;
+};
+
 module.exports = {
   register,
   verifyOtp,
@@ -217,4 +228,5 @@ module.exports = {
   forgotPassword,
   resetPassword,
   editProfile,
+  getProfile, 
 };

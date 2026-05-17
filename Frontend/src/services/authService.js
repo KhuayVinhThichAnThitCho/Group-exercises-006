@@ -36,3 +36,10 @@ export const editProfileAPI = async (data) => {
   const response = await api.put("/auth/edit-profile", data);
   return response.data;
 };
+
+// Lấy thông tin profile người dùng hiện tại
+export const getProfileAPI = async () => {
+  // Token cũng sẽ được Interceptor tự động thêm vào Header giống editProfileAPI
+  const response = await api.get("/auth/profile");
+  return response.data;
+};

@@ -1,4 +1,5 @@
 const authService = require("../services/auth.service");
+const User = require('../models/user.model');
 
 const register = async (req, res) => {
   try {
@@ -99,6 +100,23 @@ const editProfile = async (req, res) => {
   }
 };
 
+const getProfile = async (req, res) => {
+  try {
+    const userProfile = await authService.getProfile(req.user.id);
+
+    return res.status(200).json({
+      success: true,
+      data: userProfile
+    });
+  } catch (error) {
+    const statusCode = error.message.includes("Không tìm thấy") ? 404 : 500;
+    return res.status(statusCode).json({ 
+      success: false, 
+      message: error.message 
+    });
+  }
+};
+
 module.exports = {
   register,
   verifyOtp,
@@ -106,4 +124,5 @@ module.exports = {
   forgotPassword,
   resetPassword,
   editProfile,
+  getProfile,
 };
