@@ -2,7 +2,6 @@ const Book = require("../models/book.model");
 
 const seedBooks = async () => {
   try {
-
     await Book.destroy({
       where: {},
       truncate: true,
@@ -17,7 +16,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/10521270-L.jpg",
         category: "Kỹ năng sống",
         stock: 50,
-        sold: 120, 
+        sold: 120,
+        views: 450,
       },
 
       {
@@ -28,7 +28,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/8231856-L.jpg",
         category: "Văn học",
         stock: 35,
-        sold: 95, 
+        sold: 95,
+        views: 320,
       },
 
       {
@@ -39,7 +40,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/11153223-L.jpg",
         category: "Kỹ năng sống",
         stock: 20,
-        sold: 210, 
+        sold: 210,
+        views: 780,
       },
 
       {
@@ -50,7 +52,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/240726-L.jpg",
         category: "Kinh tế",
         stock: 40,
-        sold: 85, 
+        sold: 85,
+        views: 260,
       },
 
       {
@@ -61,7 +64,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/8225631-L.jpg",
         category: "Kinh tế",
         stock: 22,
-        sold: 64, 
+        sold: 64,
+        views: 180,
       },
 
       {
@@ -72,7 +76,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/10594765-L.jpg",
         category: "Văn học",
         stock: 15,
-        sold: 145, 
+        sold: 145,
+        views: 510,
       },
 
       {
@@ -83,7 +88,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/10909258-L.jpg",
         category: "Kỹ năng sống",
         stock: 30,
-        sold: 40, 
+        sold: 40,
+        views: 210,
       },
 
       {
@@ -94,7 +100,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/12687806-L.jpg",
         category: "Kỹ năng sống",
         stock: 18,
-        sold: 180, 
+        sold: 180,
+        views: 690,
       },
 
       {
@@ -105,7 +112,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/240727-L.jpg",
         category: "Văn học",
         stock: 12,
-        sold: 25, 
+        sold: 25,
+        views: 130,
       },
 
       {
@@ -116,7 +124,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/11111111-L.jpg",
         category: "Kỹ năng sống",
         stock: 14,
-        sold: 32, 
+        sold: 32,
+        views: 170,
       },
 
       {
@@ -127,7 +136,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/8235116-L.jpg",
         category: "Ngoại ngữ",
         stock: 25,
-        sold: 75, 
+        sold: 75,
+        views: 280,
       },
 
       {
@@ -138,7 +148,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/9876543-L.jpg",
         category: "Ngoại ngữ",
         stock: 30,
-        sold: 110, 
+        sold: 110,
+        views: 430,
       },
 
       {
@@ -149,7 +160,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/10555555-L.jpg",
         category: "Văn học",
         stock: 21,
-        sold: 90, 
+        sold: 90,
+        views: 340,
       },
 
       {
@@ -160,7 +172,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/8231990-L.jpg",
         category: "Văn học",
         stock: 19,
-        sold: 55, 
+        sold: 55,
+        views: 220,
       },
 
       {
@@ -171,7 +184,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/8221251-L.jpg",
         category: "Văn học",
         stock: 16,
-        sold: 68, 
+        sold: 68,
+        views: 310,
       },
 
       {
@@ -182,7 +196,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/10400001-L.jpg",
         category: "Ngoại ngữ",
         stock: 28,
-        sold: 45, 
+        sold: 45,
+        views: 240,
       },
 
       {
@@ -193,7 +208,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/6979861-L.jpg",
         category: "Kinh tế",
         stock: 13,
-        sold: 22, 
+        sold: 22,
+        views: 120,
       },
 
       {
@@ -204,7 +220,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/8370226-L.jpg",
         category: "Kinh tế",
         stock: 17,
-        sold: 19, 
+        sold: 19,
+        views: 100,
       },
 
       {
@@ -215,7 +232,8 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/8235080-L.jpg",
         category: "Kinh tế",
         stock: 20,
-        sold: 53, 
+        sold: 53,
+        views: 190,
       },
 
       {
@@ -226,11 +244,14 @@ const seedBooks = async () => {
         images: "https://covers.openlibrary.org/b/id/8234146-L.jpg",
         category: "Văn học",
         stock: 24,
-        sold: 88, 
+        sold: 88,
+        views: 370,
       },
     ];
 
     await Book.bulkCreate(dummyBooks);
+
+    console.log("✅ Seed sách thành công!");
   } catch (error) {
     console.error("❌ Lỗi seed sách:", error);
   }

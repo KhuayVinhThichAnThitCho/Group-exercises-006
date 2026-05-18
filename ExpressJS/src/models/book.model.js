@@ -27,30 +27,34 @@ const Book = sequelize.define(
     },
     discountPrice: {
       type: DataTypes.INTEGER,
-      allowNull: true, 
+      allowNull: true,
     },
     stock: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      defaultValue: 0, 
+      defaultValue: 0,
     },
     sold: {
       type: DataTypes.INTEGER,
-      defaultValue: 0, 
+      defaultValue: 0,
+    },
+    views: {
+      type: DataTypes.INTEGER,
+      defaultValue: 0,
     },
     images: {
-      type: DataTypes.JSON, 
+      type: DataTypes.JSON,
       allowNull: true,
     },
     category: {
       type: DataTypes.STRING(100),
-      allowNull: false, 
+      allowNull: false,
     },
   },
   {
     tableName: "books",
-    timestamps: true, 
-  }
+    timestamps: true,
+  },
 );
 
 module.exports = Book;

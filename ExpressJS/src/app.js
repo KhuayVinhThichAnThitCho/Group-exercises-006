@@ -14,6 +14,7 @@ app.use(express.json());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/books", bookRoutes);
+app.use("/cart", require("./routes/cart.routes"));
 
 app.get("/", (req, res) => {
   res.json({ message: "API Security MySQL Sequelize running..." });
