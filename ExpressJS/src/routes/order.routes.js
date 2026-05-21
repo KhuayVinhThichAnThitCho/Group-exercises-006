@@ -5,6 +5,7 @@ const { authMiddleware } = require("../middlewares/auth.middleware");
 // Tất cả các route đơn hàng đều yêu cầu đăng nhập
 router.use(authMiddleware);
 
+router.post("/validate-discount", orderController.validateDiscount);
 router.post("/", orderController.placeOrder);
 router.get("/", orderController.getOrders);
 router.get("/:id", orderController.getOrderDetails);

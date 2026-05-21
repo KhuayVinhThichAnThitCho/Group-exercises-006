@@ -3,13 +3,14 @@ const orderService = require("../services/order.service");
 exports.placeOrder = async (req, res) => {
   try {
     const userId = req.user.id;
-    const { fullName, phone, address, paymentMethod } = req.body;
+    const { fullName, phone, address, paymentMethod, discountCode } = req.body;
 
     const order = await orderService.placeOrder(userId, {
       fullName,
       phone,
       address,
       paymentMethod,
+      discountCode,
     });
 
     res.status(201).json({
@@ -81,3 +82,21 @@ exports.cancelOrder = async (req, res) => {
     });
   }
 };
+
+exports.validateDiscount = async (req, res) => {
+  try {
+    const { code, totalAmount } = req.body;
+    const result = orderService.validateDiscountCode(code, totalAmount || 0);
+
+    res.json({
+      success: true,
+      data: result,
+    });
+  } catch (err) {
+    res.status(400).json({
+      success: false,
+      message: err.message,
+    });
+  }
+};
+

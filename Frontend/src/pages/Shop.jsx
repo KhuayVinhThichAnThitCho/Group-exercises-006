@@ -263,12 +263,6 @@ const Shop = () => {
                           </div>
                           <div className="flex justify-between items-center mt-3 border-t pt-2 border-gray-50">
                             <span className="text-[11px] text-gray-400 font-medium">Đã bán: {book.sold || 0}</span>
-                            <button
-                              onClick={(e) => { e.stopPropagation(); alert('Đã thêm vào giỏ!'); }}
-                              className="bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white p-1.5 rounded-xl transition"
-                            >
-                              <ShoppingCart size={15} />
-                            </button>
                           </div>
                         </div>
                       </div>

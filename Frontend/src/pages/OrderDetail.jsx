@@ -284,9 +284,25 @@ const OrderDetail = () => {
               ))}
             </div>
 
-            <div className="border-t pt-4 flex justify-between items-center">
-              <span className="font-bold text-gray-800">Tổng thanh toán:</span>
-              <span className="text-2xl font-black text-red-600">{order.totalAmount.toLocaleString()}đ</span>
+            <div className="border-t pt-4 space-y-2">
+              {order.discountAmount > 0 && (
+                <>
+                  <div className="flex justify-between items-center text-sm text-gray-500 font-medium">
+                    <span>Tạm tính:</span>
+                    <span>
+                      {(order.totalAmount + order.discountAmount).toLocaleString()}đ
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center text-sm text-green-600 font-bold">
+                    <span>Giảm giá (Mã: {order.discountCode}):</span>
+                    <span>- {order.discountAmount.toLocaleString()}đ</span>
+                  </div>
+                </>
+              )}
+              <div className="flex justify-between items-center pt-2 border-t border-gray-150">
+                <span className="font-bold text-gray-850">Tổng thanh toán:</span>
+                <span className="text-2xl font-black text-red-600">{order.totalAmount.toLocaleString()}đ</span>
+              </div>
             </div>
           </div>
 

@@ -25,7 +25,7 @@ app.get("/", (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 sequelize
-  .sync()
+  .sync({ alter: true })
   .then(async () => { 
     console.log("Database synced successfully");
     await seedBooks();

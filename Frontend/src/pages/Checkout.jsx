@@ -26,6 +26,44 @@ const Checkout = () => {
     0
   );
 
+  // States quản lý mã giảm giá
+  const [discountCodeInput, setDiscountCodeInput] = useState("");
+  const [appliedDiscount, setAppliedDiscount] = useState(null); // { code, discountAmount, description }
+  const [discountError, setDiscountError] = useState("");
+  const [discountLoading, setDiscountLoading] = useState(false);
+
+  const discountAmount = appliedDiscount ? appliedDiscount.discountAmount : 0;
+  const finalPaymentTotal = Math.max(0, calculatedTotal - discountAmount);
+
+  const handleApplyDiscount = async () => {
+    if (!discountCodeInput.trim()) {
+      setDiscountError("Vui lòng nhập mã giảm giá");
+      return;
+    }
+    try {
+      setDiscountLoading(true);
+      setDiscountError("");
+      const res = await api.post("/orders/validate-discount", {
+        code: discountCodeInput,
+        totalAmount: calculatedTotal
+      });
+      if (res.data.success) {
+        setAppliedDiscount(res.data.data);
+      }
+    } catch (err) {
+      setDiscountError(err.response?.data?.message || "Mã giảm giá không hợp lệ");
+      setAppliedDiscount(null);
+    } finally {
+      setDiscountLoading(false);
+    }
+  };
+
+  const handleRemoveDiscount = () => {
+    setAppliedDiscount(null);
+    setDiscountCodeInput("");
+    setDiscountError("");
+  };
+
   // Điền thông tin profile người dùng nếu có sẵn
   useEffect(() => {
     if (user) {
@@ -68,6 +106,7 @@ const Checkout = () => {
         phone,
         address,
         paymentMethod: isEWalletPaid ? "E-WALLET" : "COD",
+        discountCode: appliedDiscount ? appliedDiscount.code : null,
       });
 
       if (res.data.success) {
@@ -245,11 +284,65 @@ const Checkout = () => {
               ))}
             </div>
 
+            {/* Ô NHẬP MÃ GIẢM GIÁ */}
+            <div className="border-t pt-4 space-y-2">
+              <label className="block text-sm font-bold text-gray-700">Mã giảm giá</label>
+              {appliedDiscount ? (
+                <div className="flex items-center justify-between bg-green-50 border border-green-100 p-3 rounded-xl">
+                  <div className="text-left">
+                    <span className="font-mono bg-green-200 text-green-800 text-xs font-black px-2 py-0.5 rounded">
+                      {appliedDiscount.code}
+                    </span>
+                    <p className="text-[11px] text-green-700 font-semibold mt-1">
+                      {appliedDiscount.description}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleRemoveDiscount}
+                    className="text-green-600 hover:text-green-800 hover:bg-green-100 p-1.5 rounded-lg transition"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              ) : (
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={discountCodeInput}
+                    onChange={(e) => {
+                      setDiscountCodeInput(e.target.value);
+                      setDiscountError("");
+                    }}
+                    placeholder="Nhập mã (Ví dụ: GROUP12)"
+                    className="flex-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 uppercase transition bg-gray-50 font-semibold"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleApplyDiscount}
+                    disabled={discountLoading}
+                    className="bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs px-4 rounded-xl transition cursor-pointer select-none disabled:opacity-50"
+                  >
+                    {discountLoading ? "Đang áp..." : "ÁP DỤNG"}
+                  </button>
+                </div>
+              )}
+              {discountError && (
+                <p className="text-xs text-red-500 font-semibold mt-1">⚠️ {discountError}</p>
+              )}
+            </div>
+
             <div className="border-t pt-4 space-y-3">
               <div className="flex justify-between text-gray-500 text-sm font-semibold">
                 <span>Tạm tính:</span>
                 <span>{calculatedTotal.toLocaleString()} đ</span>
               </div>
+              {appliedDiscount && (
+                <div className="flex justify-between text-green-600 text-sm font-semibold">
+                  <span>Giảm giá ({appliedDiscount.code}):</span>
+                  <span>- {appliedDiscount.discountAmount.toLocaleString()} đ</span>
+                </div>
+              )}
               <div className="flex justify-between text-gray-500 text-sm font-semibold">
                 <span>Phí vận chuyển:</span>
                 <span className="text-green-600 font-bold">Miễn phí</span>
@@ -258,7 +351,7 @@ const Checkout = () => {
               <div className="flex justify-between items-center">
                 <span className="font-bold text-gray-800">Tổng thanh toán:</span>
                 <span className="text-2xl font-black text-red-600">
-                  {calculatedTotal.toLocaleString()} đ
+                  {finalPaymentTotal.toLocaleString()} đ
                 </span>
               </div>
             </div>
@@ -310,7 +403,7 @@ const Checkout = () => {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-500 font-medium">Số tiền:</span>
-                    <span className="font-bold text-red-600">{calculatedTotal.toLocaleString()} đ</span>
+                    <span className="font-bold text-red-600">{finalPaymentTotal.toLocaleString()} đ</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-500 font-medium">Nội dung chuyển khoản:</span>

@@ -200,16 +200,6 @@ const Home = () => {
                 👁 {book.views || 0} lượt xem
               </span>
             </div>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                alert("Đã thêm vào giỏ hàng!");
-              }}
-              className="text-blue-600 hover:text-white border border-blue-600 hover:bg-blue-600 p-1.5 rounded-full transition"
-            >
-              <ShoppingCart size={14} />
-            </button>
           </div>
         </div>
       </div>
@@ -232,22 +222,43 @@ const Home = () => {
       <div className="container mx-auto px-4 pt-6 max-w-6xl">
 
         {/* BANNER */}
-        <div className="bg-gradient-to-r from-orange-500 to-red-600 rounded-2xl p-8 mb-10 text-white shadow-lg flex flex-col md:flex-row items-center justify-between">
-          <div>
-            <h1 className="text-3xl md:text-5xl font-extrabold mb-4">
-              Ngày Hội Sách Giảm Sốc!
+        <div className="relative overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-900 rounded-3xl p-8 md:p-12 mb-10 text-white shadow-2xl flex flex-col md:flex-row items-center justify-between border border-white/10">
+          {/* Background overlay circles */}
+          <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-500/20 rounded-full blur-[80px] pointer-events-none"></div>
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-purple-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+          
+          <div className="relative z-10 max-w-xl text-left space-y-6">
+            <span className="bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 font-bold text-xs uppercase tracking-widest px-3 py-1.5 rounded-full inline-block">
+              ✨ Chào Mừng Đến Với BookGroup12
+            </span>
+            <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-none bg-gradient-to-r from-white via-indigo-100 to-indigo-300 bg-clip-text text-transparent">
+              Khám Phá <br />Thế Giới Tri Thức
             </h1>
-
-            <p className="text-lg md:text-xl opacity-90 mb-6">
-              Đọc sách thông minh - Rinh nghìn ưu đãi.
+            <p className="text-md md:text-lg text-indigo-200/80 leading-relaxed font-medium">
+              Tìm kiếm hàng ngàn đầu sách hay nhất thuộc mọi lĩnh vực với chất lượng tuyệt đỉnh và ưu đãi ngập tràn.
             </p>
-
-            <button
-              onClick={() => navigate("/shop")}
-              className="bg-white text-red-600 font-bold py-3 px-8 rounded-full hover:bg-gray-100 transition shadow-md"
-            >
-              Xem Ngay Cửa Hàng
-            </button>
+            <div className="flex flex-wrap gap-4 pt-2">
+              <button
+                onClick={() => navigate("/shop")}
+                className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3.5 px-8 rounded-2xl transition duration-200 shadow-lg shadow-indigo-500/35 hover:scale-[1.02] cursor-pointer"
+              >
+                Khám phá ngay
+              </button>
+              <div className="bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl px-5 py-3 flex items-center gap-3">
+                <span className="font-black text-xl text-indigo-400">20%</span>
+                <span className="text-xs text-gray-400 font-semibold uppercase leading-tight">Mã giảm giá<br/><span className="text-white font-bold">GROUP12</span></span>
+              </div>
+            </div>
+          </div>
+          
+          {/* Banner Graphic */}
+          <div className="relative mt-8 md:mt-0 w-full md:w-2/5 aspect-video md:aspect-square flex items-center justify-center pointer-events-none">
+            <div className="absolute w-72 h-72 bg-gradient-to-tr from-indigo-500/30 to-purple-500/30 rounded-3xl blur-[40px] animate-pulse"></div>
+            <img 
+              src="/premium_book_banner.png" 
+              alt="Premium Books" 
+              className="relative z-10 w-full max-w-[320px] object-contain rounded-2xl shadow-2xl border border-white/10 transform hover:rotate-2 hover:scale-105 transition duration-500" 
+            />
           </div>
         </div>
 

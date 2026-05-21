@@ -79,7 +79,7 @@ const Orders = () => {
 
   return (
     <div className="bg-gray-50 min-h-screen py-10">
-      <div className="max-w-4xl mx-auto px-4">
+      <div className="max-w-6xl mx-auto px-4">
         
         {/* TIÊU ĐỀ */}
         <div className="flex items-center gap-3 mb-8">
