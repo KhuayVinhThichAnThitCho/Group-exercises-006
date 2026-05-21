@@ -4,6 +4,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { ShoppingCart, ArrowLeft } from 'lucide-react';
 import api from '../api/axios';
+import { useCart } from '../context/CartContext';
 
 // CSS Swiper
 import 'swiper/css';
@@ -13,6 +14,7 @@ import 'swiper/css/pagination';
 const BookDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { addToCart } = useCart();
 
   const [book, setBook] = useState(null);
   const [relatedBooks, setRelatedBooks] = useState([]);
@@ -204,7 +206,12 @@ const BookDetail = () => {
 
                 {/* NÚT THÊM GIỎ HÀNG */}
                 <button
-                  onClick={() => alert(`Đã thêm ${quantity} cuốn vào giỏ hàng!`)}
+                  onClick={async () => {
+                    const success = await addToCart(book.id, quantity);
+                    if (success) {
+                      alert(`Đã thêm ${quantity} cuốn vào giỏ hàng thành công!`);
+                    }
+                  }}
                   className="w-full sm:flex-1 h-12 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 rounded-xl transition shadow-md shadow-blue-200"
                 >
                   <ShoppingCart size={18} />

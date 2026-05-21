@@ -13,6 +13,10 @@ import BookDetail from "./pages/BookDetail";
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import Orders from "./pages/Orders";
+import OrderDetail from "./pages/OrderDetail";
+import AdminOrders from "./pages/AdminOrders";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -40,6 +44,11 @@ function App() {
 
         <Route path="/home" element={<><Header /><Home /><Footer /></>} />
         <Route path="/cart" element={<><Header /><Cart /><Footer /></>} />
+        <Route path="/checkout" element={<><Header /><Checkout /><Footer /></>} />
+        <Route path="/orders" element={<><Header /><Orders /><Footer /></>} />
+        <Route path="/orders/:id" element={<><Header /><OrderDetail /><Footer /></>} />
+        <Route path="/admin/orders" element={<><Header /><AdminOrders /><Footer /></>} />
+        
         <Route path="/books/:id" element={<><Header /><BookDetail /><Footer /></>} />
         <Route path="/shop" element={<><Header /><Shop /><Footer /></>} />
         <Route path="/user/profile" element={<><Header /><UserProfile /><Footer /></>} />

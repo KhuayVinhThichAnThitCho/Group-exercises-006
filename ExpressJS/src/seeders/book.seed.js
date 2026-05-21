@@ -1,11 +1,14 @@
 const Book = require("../models/book.model");
+const sequelize = require("../config/db");
 
 const seedBooks = async () => {
   try {
+    await sequelize.query("SET FOREIGN_KEY_CHECKS = 0;");
     await Book.destroy({
       where: {},
       truncate: true,
     });
+    await sequelize.query("SET FOREIGN_KEY_CHECKS = 1;");
 
     const dummyBooks = [
       {

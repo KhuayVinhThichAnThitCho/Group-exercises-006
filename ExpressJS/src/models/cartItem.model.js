@@ -1,5 +1,9 @@
-module.exports = (sequelize, DataTypes) => {
-  const CartItem = sequelize.define("CartItem", {
+const { DataTypes } = require("sequelize");
+const sequelize = require("../config/db");
+
+const CartItem = sequelize.define(
+  "CartItem",
+  {
     cartId: {
       type: DataTypes.INTEGER,
       allowNull: false,
@@ -12,11 +16,16 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.INTEGER,
       defaultValue: 1,
     },
-  });
+  },
+  {
+    tableName: "cart_items",
+    timestamps: true,
+  }
+);
 
-  CartItem.associate = (models) => {
-    CartItem.belongsTo(models.Book, { foreignKey: "bookId" });
-  };
-
-  return CartItem;
+CartItem.associate = (models) => {
+  CartItem.belongsTo(models.Book, { foreignKey: "bookId", as: "Book" });
+  CartItem.belongsTo(models.Cart, { foreignKey: "cartId" });
 };
+
+module.exports = CartItem;
