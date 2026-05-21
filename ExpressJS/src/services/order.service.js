@@ -2,8 +2,44 @@ const sequelize = require("../config/db");
 const { Order, OrderItem, Book, Cart, CartItem } = require("../models");
 const cartService = require("./cart.service");
 
+const DISCOUNT_CODES = {
+  "GROUP12": { type: "percent", value: 20, description: "Giảm 20% cho toàn bộ đơn hàng" },
+  "GIAM10": { type: "percent", value: 10, description: "Giảm 10% cho toàn bộ đơn hàng" },
+  "HOANGIA20K": { type: "flat", value: 20000, minAmount: 100000, description: "Giảm 20.000đ cho đơn hàng từ 100.000đ" },
+  "FREESHIP": { type: "flat", value: 15000, description: "Giảm 15.000đ phí vận chuyển" }
+};
+
+exports.validateDiscountCode = (code, totalAmount) => {
+  if (!code) throw new Error("Mã giảm giá không được trống");
+  const upperCode = code.toUpperCase().trim();
+  const discount = DISCOUNT_CODES[upperCode];
+  if (!discount) {
+    throw new Error("Mã giảm giá không tồn tại hoặc đã hết hạn");
+  }
+  
+  if (discount.minAmount && totalAmount < discount.minAmount) {
+    throw new Error(`Đơn hàng tối thiểu phải từ ${discount.minAmount.toLocaleString("vi-VN")}đ để áp dụng mã này`);
+  }
+
+  let discountAmount = 0;
+  if (discount.type === "percent") {
+    discountAmount = Math.round((totalAmount * discount.value) / 100);
+  } else if (discount.type === "flat") {
+    discountAmount = discount.value;
+  }
+
+  discountAmount = Math.min(discountAmount, totalAmount);
+
+  return {
+    code: upperCode,
+    discountAmount,
+    description: discount.description
+  };
+};
+
+
 exports.placeOrder = async (userId, shippingInfo) => {
-  const { fullName, phone, address, paymentMethod } = shippingInfo;
+  const { fullName, phone, address, paymentMethod, discountCode } = shippingInfo;
   
   if (!fullName || !phone || !address) {
     throw new Error("Vui lòng nhập đầy đủ thông tin giao hàng (họ tên, số điện thoại, địa chỉ)");
@@ -34,6 +70,17 @@ exports.placeOrder = async (userId, shippingInfo) => {
       totalAmount += itemPrice * item.quantity;
     }
 
+    // Áp dụng mã giảm giá nếu có
+    let discountAmount = 0;
+    let finalCode = null;
+    if (discountCode) {
+      const validation = exports.validateDiscountCode(discountCode, totalAmount);
+      discountAmount = validation.discountAmount;
+      finalCode = validation.code;
+    }
+
+    const finalAmount = Math.max(0, totalAmount - discountAmount);
+
     // 2. Tạo hóa đơn đơn hàng
     // Nếu chọn Ví điện tử, giả định thanh toán thành công lập tức (PAID), nếu COD thì thanh toán khi nhận hàng (PENDING)
     const paymentStatus = paymentMethod === "E-WALLET" ? "PAID" : "PENDING";
@@ -46,11 +93,14 @@ exports.placeOrder = async (userId, shippingInfo) => {
         address,
         paymentMethod: paymentMethod || "COD",
         paymentStatus,
-        totalAmount,
+        totalAmount: finalAmount,
         status: "NEW",
+        discountCode: finalCode,
+        discountAmount,
       },
       { transaction: t }
     );
+
 
     // 3. Tạo chi tiết đơn hàng và giảm tồn kho
     for (const item of cart.items) {

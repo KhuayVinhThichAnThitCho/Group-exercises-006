@@ -198,6 +198,11 @@ const AdminOrders = () => {
                     <span className="text-2xl font-black text-red-600 mt-1">
                       {order.totalAmount.toLocaleString()}đ
                     </span>
+                    {order.discountAmount > 0 && (
+                      <span className="text-xs text-green-600 font-bold mt-1">
+                        Khấu trừ: -{order.discountAmount.toLocaleString()}đ ({order.discountCode})
+                      </span>
+                    )}
                   </div>
 
                   {/* ACTIONS SYSTEM */}

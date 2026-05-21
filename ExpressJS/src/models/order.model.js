@@ -53,6 +53,14 @@ const Order = sequelize.define(
       type: DataTypes.DATE,
       allowNull: true,
     },
+    discountCode: {
+      type: DataTypes.STRING(50),
+      allowNull: true,
+    },
+    discountAmount: {
+      type: DataTypes.INTEGER,
+      defaultValue: 0,
+    },
   },
   {
     tableName: "orders",
